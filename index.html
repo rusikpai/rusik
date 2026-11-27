@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Тайный Русик</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b1a3a;--bg2:#14295c;--card:#fbf8f3;--ink:#1c2433;--mute:#62697a;--red:#d7263d;--red-d:#a81a2d;--gold:#f2c14e;--green:#1f6b4a;--line:#e3ddd0;--field:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070f24;--bg2:#0d1b42;--card:#162038;--ink:#f1ece2;--mute:#9aa6c0;--line:#2a3756;--field:#0e1730}}
+:root[data-theme="dark"]{--bg:#070f24;--bg2:#0d1b42;--card:#162038;--ink:#f1ece2;--mute:#9aa6c0;--line:#2a3756;--field:#0e1730}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;min-height:100vh;background:radial-gradient(120% 60% at 50% 0%,var(--bg2),var(--bg) 70%) fixed var(--bg)}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.garland{height:34px;margin:0 -16px;position:relative;background:
+ radial-gradient(circle at 20px 18px,var(--red) 0 6px,transparent 7px) 0 0/80px 34px repeat-x,
+ radial-gradient(circle at 60px 18px,var(--gold) 0 6px,transparent 7px) 0 0/80px 34px repeat-x}
+.garland::before{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:#2c3a63}
+.garland i{position:absolute;inset:0;background:
+ radial-gradient(circle at 40px 18px,#4fc3a1 0 6px,transparent 7px) 0 0/80px 34px repeat-x,
+ radial-gradient(circle at 0 18px,#6ea8ff 0 6px,transparent 7px) 0 0/80px 34px repeat-x;animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+main{max-width:640px;margin:0 auto;padding:0 16px 56px;position:relative;z-index:1}
+.head{display:flex;align-items:center;gap:14px;margin:18px 0 6px}
+.head svg{flex:none;width:84px;height:84px}
+h1{font:800 clamp(28px,8vw,46px)/1.05 Unbounded,sans-serif;color:#fff;margin:0;letter-spacing:-.02em}
+h1 span{color:var(--gold)}
+.sub{color:#c9d4f0;margin:6px 0 24px;max-width:50ch}
+.card{background:var(--card);border-radius:18px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden}
+.card.rib{padding-left:64px}
+.card.rib::before{content:"";position:absolute;left:26px;top:0;width:16px;height:100%;background:repeating-linear-gradient(45deg,var(--red) 0 8px,#fff 8px 16px)}
+h2{font:600 17px/1.25 Unbounded,sans-serif;margin:0 0 12px}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 4px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;min-height:70px}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.row>div{flex:1 1 180px}
+button{font:700 15px Manrope,sans-serif;border:0;border-radius:10px;padding:11px 16px;cursor:pointer;background:var(--red);color:#fff}
+button:hover{background:var(--red-d)}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.ghost:hover{background:var(--line)}
+button.big{width:100%;padding:16px;font-size:17px;background:linear-gradient(180deg,#f7d06b,var(--gold));color:#2a2008}
+button.big:hover{background:#f7d06b}
+button:disabled{opacity:.45;cursor:not-allowed}
+ul{list-style:none;margin:12px 0 0;padding:0}
+li.p{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+li.p small{display:block;color:var(--mute);overflow-wrap:anywhere}
+.x{padding:6px 10px;background:transparent;color:var(--mute);border:1.5px solid var(--line)}
+.x:hover{background:var(--line);color:var(--ink)}
+.chip{display:inline-flex;gap:8px;align-items:center;background:var(--line);border-radius:99px;padding:4px 6px 4px 12px;margin:6px 6px 0 0;font-size:14px}
+.chip button{padding:2px 8px;background:transparent;color:var(--mute);border-radius:99px}
+.hint{color:var(--mute);font-size:14px;margin:8px 0 0}
+.err{color:var(--red);font-weight:600;margin:10px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.who{background:var(--field);color:var(--ink);border:1.5px solid var(--line);text-align:left;padding:14px}
+.who:hover{background:var(--line)}
+.who.done{opacity:.5;text-decoration:line-through}
+.gift{width:110px;height:110px;margin:6px auto 14px;background:var(--green);border-radius:10px;position:relative}
+.gift::before,.gift::after{content:"";position:absolute;background:var(--red)}
+.gift::before{left:50%;top:0;bottom:0;width:16px;margin-left:-8px}
+.gift::after{top:50%;left:0;right:0;height:16px;margin-top:-8px}
+.center{text-align:center}
+.name{font:800 clamp(28px,8vw,40px)/1.1 Unbounded,sans-serif;margin:6px 0 10px;word-break:break-word}
+.pop{animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pop{from{transform:scale(.6) rotate(-4deg);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pop,.garland i{animation:none}}
+.wish{background:var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 16px;text-align:left}
+.wish b{display:block;margin-bottom:4px}
+.links a{display:block;color:var(--red);font-weight:600;overflow-wrap:anywhere;padding:3px 0}
+.lrow{margin-top:12px}.lrow b{display:block;margin-bottom:4px}.lbox{display:flex;gap:8px}.lbox input{font-size:13px;min-width:0}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main>
+  <div class="garland" aria-hidden="true"><i></i></div>
+  <div class="head">
+    <svg viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="48" fill="#14295c" stroke="#f2c14e" stroke-width="3"/>
+      <path d="M22 54c0-20 12-30 28-30s28 10 28 30z" fill="#8a5a3c"/>
+      <rect x="20" y="50" width="60" height="14" rx="7" fill="#f4efe6"/>
+      <rect x="12" y="52" width="14" height="30" rx="7" fill="#8a5a3c"/>
+      <rect x="74" y="52" width="14" height="30" rx="7" fill="#8a5a3c"/>
+      <path d="M50 30l3 7 7 .6-5.3 4.7 1.7 7-6.4-3.8-6.4 3.8 1.7-7L39.7 37.6 47 37z" fill="#d7263d"/>
+      <circle cx="42" cy="72" r="3" fill="#1c2433"/><circle cx="58" cy="72" r="3" fill="#1c2433"/>
+      <path d="M43 80q7 5 14 0" stroke="#1c2433" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </svg>
+    <h1>Тайный <span>Русик</span></h1>
+  </div>
+  <p class="sub">Новогодняя жеребьёвка подарков. Организатор вносит участников и проводит жеребьёвку, а каждый друг получает личную ссылку и сам открывает на сайте, кому дарит подарок.</p>
+  <div id="app"></div>
+</main>
+<script>
+const KEY='rusik-v2';
+let S=load()||{people:[],excl:[],assign:null,seen:{}};
+let cur=null,msg='',resetAsk=false;
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const byId=id=>S.people.find(p=>p.id===id);
+const uid=()=>Math.random().toString(36).slice(2,9);
+
+function parseLinks(txt){
+  return txt.split(/[\s,]+/).map(s=>s.trim()).filter(Boolean).map(s=>{
+    if(!/^https?:\/\//i.test(s)){ if(/^[^\/\s]+\.[a-z]{2,}/i.test(s)) s='https://'+s; else return null; }
+    try{const u=new URL(s); return /^https?:$/.test(u.protocol)?u.href:null}catch(e){return null}
+  }).filter(Boolean);
+}
+function linkHtml(links){
+  return (links||[]).map(h=>{let t=h;try{t=new URL(h).hostname.replace(/^www\./,'')}catch(e){}
+    return `<a href="${esc(h)}" target="_blank" rel="noopener noreferrer">🎁 ${esc(t)}</a>`}).join('');
+}
+
+function render(focus){
+  document.querySelector('.sub').style.display=G?'none':'';
+  document.getElementById('app').innerHTML=G?viewerView():(S.assign?revealView():setupView());
+  if(focus){const el=document.getElementById(focus);if(el)el.focus()}
+}
+
+function setupView(){
+  const opts=S.people.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  const ex=S.excl.map((e,i)=>`<span class="chip">${esc(byId(e[0]).name)} ⇄ ${esc(byId(e[1]).name)}<button data-act="delex" data-i="${i}" aria-label="Убрать исключение">✕</button></span>`).join('');
+  const list=S.people.map(p=>`<li class="p"><div>${esc(p.name)}${p.wish?`<small>Хочет: ${esc(p.wish)}</small>`:''}${p.links&&p.links.length?`<small>Ссылок в вишлисте: ${p.links.length}</small>`:''}</div><button class="x" data-act="del" data-id="${p.id}" aria-label="Удалить ${esc(p.name)}">Удалить</button></li>`).join('');
+  return `
+  <section class="card rib">
+    <h2>Участники</h2>
+    <div class="row">
+      <div><label for="nm">Имя</label><input id="nm" maxlength="30" placeholder="Например, Аня" autocomplete="off"></div>
+      <div><label for="ws">Пожелание</label><input id="ws" maxlength="120" placeholder="Книги, чай, тёплые носки" autocomplete="off"></div>
+    </div>
+    <div style="margin-top:10px"><label for="ln">Вишлист: ссылки на подарки</label>
+      <textarea id="ln" placeholder="Вставьте ссылки, каждую с новой строки"></textarea></div>
+    <p style="margin:10px 0 0"><button data-act="add">Добавить участника</button></p>
+    ${msg?`<p class="err">${esc(msg)}</p>`:''}
+    <ul>${list}</ul>
+    ${S.people.length?'':'<p class="hint">Пока никого нет. Нужно минимум трое.</p>'}
+    ${S.people.length&&S.people.length<3?`<p class="hint">Добавьте ещё ${3-S.people.length}.</p>`:''}
+    <p style="margin:14px 0 0"><button class="ghost" data-act="demo">Заполнить примером</button></p>
+  </section>
+  ${S.people.length>=3?`
+  <section class="card">
+    <h2>Кто не дарит друг другу</h2>
+    <p class="hint" style="margin:0 0 10px">Например, пары: они не вытянут друг друга.</p>
+    <div class="row">
+      <div><select id="e1" aria-label="Первый">${opts}</select></div>
+      <div><select id="e2" aria-label="Второй">${opts}</select></div>
+      <button class="ghost" data-act="addex">Запретить</button>
+    </div>
+    <div>${ex}</div>
+  </section>`:''}
+  <button class="big" data-act="draw" ${S.people.length<3?'disabled':''}>🎄 Провести жеребьёвку</button>`;
+}
+
+function revealView(){
+  const btns=S.people.map(p=>`<button class="who ${S.seen[p.id]?'done':''}" data-act="pick" data-id="${p.id}">${esc(p.name)}</button>`).join('');
+  const left=S.people.filter(p=>!S.seen[p.id]).length;
+  let panel='';
+  if(cur){
+    const me=byId(cur.id);
+    if(!cur.shown){
+      panel=`<section class="card center"><div class="gift"></div><h2>Это вы, ${esc(me.name)}?</h2><p class="hint" style="margin:0 0 16px">Убедитесь, что экран никто не видит.</p><div class="row" style="justify-content:center"><button data-act="show">Развернуть подарок</button><button class="ghost" data-act="cancel">Это не я</button></div></section>`;
+    }else{
+      const t=byId(S.assign[cur.id]);
+      const has=t.wish||(t.links&&t.links.length);
+      panel=`<section class="card center"><p class="hint" style="margin:0">${esc(me.name)}, вы дарите подарок:</p><div class="name pop">${esc(t.name)}</div>${has?`<div class="wish">${t.wish?`<b>Пожелание</b>${esc(t.wish)}`:''}${t.links&&t.links.length?`<div class="links"><b style="margin-top:${t.wish?'10px':'0'}">Вишлист</b>${linkHtml(t.links)}</div>`:''}</div>`:'<p class="hint">Пожеланий нет. Придётся удивлять.</p>'}<button data-act="hide">Скрыть и передать дальше</button></section>`;
+    }
+  }
+  return `
+  ${panel}
+  <section class="card rib">
+    <h2>${left?'Выберите своё имя':'Все узнали своих получателей'}</h2>
+    <p class="hint" style="margin:0 0 12px">${left?`Осталось посмотреть: ${left}`:'С наступающим! Можно идти за подарками.'}</p>
+    <div class="grid">${btns}</div>
+  </section>
+  ${linksCard()}
+  <section class="card">
+    ${resetAsk?`<p style="margin:0 0 10px">Сбросить результаты? Все получатели будут потеряны.</p><div class="row"><button data-act="reset">Да, сбросить</button><button class="ghost" data-act="noreset">Отмена</button></div>`
+    :`<button class="ghost" data-act="askreset">Новая жеребьёвка</button>`}
+  </section>`;
+}
+
+const BASE=location.href.split('#')[0];
+const b64e=t=>btoa(String.fromCharCode(...new TextEncoder().encode(t))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const b64d=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';return new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)))};
+function personalLink(id){const p=byId(id),t=byId(S.assign[id]);return BASE+'#g='+b64e(JSON.stringify({a:p.name,n:t.name,w:t.wish||'',l:t.links||[]}))}
+function readG(){const m=location.hash.match(/^#g=([\w-]+)$/);if(!m)return null;try{const g=JSON.parse(b64d(m[1]));return g&&g.n?g:null}catch(e){return null}}
+let G=readG(),gShown=false;
+function fb(t){return new Promise((res,rej)=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}a.remove();ok?res():rej()})}
+function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText)return navigator.clipboard.writeText(t).catch(()=>fb(t));return fb(t)}
+function linksCard(){
+  const rows=S.people.map(p=>`<div class="lrow"><b>${esc(p.name)}</b><div class="lbox"><input class="lnk" readonly aria-label="Ссылка для ${esc(p.name)}" value="${esc(personalLink(p.id))}"><button data-act="copy" data-id="${p.id}">Копировать</button></div></div>`).join('');
+  return `<section class="card"><h2>Личные ссылки для друзей</h2><p class="hint" style="margin:0 0 10px">Отправьте каждому его ссылку. Друг откроет её на сайте и увидит, кому дарит подарок. Организатору результат здесь не показывается, поэтому не открывайте чужие ссылки.</p>${rows}</section>`;
+}
+function viewerView(){
+  const ls=(Array.isArray(G.l)?G.l:[]).filter(h=>typeof h==='string'&&/^https?:\/\//i.test(h));
+  if(!gShown)return `<section class="card center"><div class="gift"></div><h2>Привет, ${esc(G.a||'друг')}!</h2><p class="hint" style="margin:0 0 16px">Это твоя личная ссылка. Убедись, что экран никто не видит.</p><button data-act="gshow">Развернуть подарок</button></section>`;
+  const has=G.w||ls.length;
+  return `<section class="card center"><p class="hint" style="margin:0">Ты даришь подарок:</p><div class="name pop">${esc(G.n)}</div>${has?`<div class="wish">${G.w?`<b>Пожелание</b>${esc(G.w)}`:''}${ls.length?`<div class="links"><b style="margin-top:${G.w?'10px':'0'}">Вишлист</b>${linkHtml(ls)}</div>`:''}</div>`:'<p class="hint">Пожеланий нет. Придётся удивлять.</p>'}<p class="hint">Никому не говори. С наступающим!</p></section>`;
+}
+function draw(){
+  const ids=S.people.map(p=>p.id),bad=new Set();
+  S.excl.forEach(([a,b])=>{bad.add(a+'|'+b);bad.add(b+'|'+a)});
+  for(let n=0;n<5000;n++){
+    const t=ids.slice();
+    for(let i=t.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[t[i],t[j]]=[t[j],t[i]]}
+    if(ids.every((id,i)=>id!==t[i]&&!bad.has(id+'|'+t[i]))){const m={};ids.forEach((id,i)=>m[id]=t[i]);return m}
+  }
+  return null;
+}
+
+function addPerson(){
+  const nm=document.getElementById('nm').value.trim();
+  const ws=document.getElementById('ws').value.trim();
+  const raw=document.getElementById('ln').value;
+  if(!nm){msg='Введите имя.';return render('nm')}
+  if(S.people.some(p=>p.name.toLowerCase()===nm.toLowerCase())){msg='Такое имя уже есть. Добавьте фамилию или букву.';return render('nm')}
+  const links=parseLinks(raw);
+  if(raw.trim()&&!links.length){msg='Не удалось распознать ссылки. Вставьте адреса вида https://...';return render('ln')}
+  msg='';S.people.push({id:uid(),name:nm,wish:ws,links});save();render('nm');
+}
+
+document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('lnk'))e.target.select()});
+addEventListener('hashchange',()=>{G=readG();gShown=false;render()});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.target.id==='nm'||e.target.id==='ws'))addPerson()});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button[data-act]');if(!b)return;
+  const a=b.dataset.act;
+  if(a==='gshow'){gShown=true;return render()}
+  if(a==='copy'){copyText(personalLink(b.dataset.id)).then(()=>{b.textContent='Скопировано ✓'}).catch(()=>{b.textContent='Выделите ссылку вручную'});return}
+  if(a==='add')return addPerson();
+  if(a==='del'){S.people=S.people.filter(p=>p.id!==b.dataset.id);S.excl=S.excl.filter(x=>!x.includes(b.dataset.id));msg='';save();return render()}
+  if(a==='demo'){['Аня','Борис','Вика','Глеб','Даша'].forEach(n=>{if(!S.people.some(p=>p.name===n))S.people.push({id:uid(),name:n,wish:'',links:[]})});msg='';save();return render()}
+  if(a==='addex'){
+    const x=document.getElementById('e1').value,y=document.getElementById('e2').value;
+    if(x===y){msg='Выберите двух разных людей.';return render()}
+    if(!S.excl.some(p=>p.includes(x)&&p.includes(y)))S.excl.push([x,y]);
+    msg='';save();return render();
+  }
+  if(a==='delex'){S.excl.splice(+b.dataset.i,1);save();return render()}
+  if(a==='draw'){
+    const m=draw();
+    if(!m){msg='С такими ограничениями жеребьёвка невозможна. Уберите часть исключений.';return render()}
+    msg='';S.assign=m;S.seen={};cur=null;save();window.scrollTo(0,0);return render();
+  }
+  if(a==='pick'){cur={id:b.dataset.id,shown:false};window.scrollTo(0,0);return render()}
+  if(a==='cancel'){cur=null;return render()}
+  if(a==='show'){cur.shown=true;return render()}
+  if(a==='hide'){S.seen[cur.id]=true;cur=null;save();return render()}
+  if(a==='askreset'){resetAsk=true;return render()}
+  if(a==='noreset'){resetAsk=false;return render()}
+  if(a==='reset'){S.assign=null;S.seen={};cur=null;resetAsk=false;save();return render()}
+});
+
+/* снегопад */
+(function(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const c=document.getElementById('snow'),x=c.getContext('2d');let w,h,f=[];
+  function size(){w=c.width=innerWidth;h=c.height=innerHeight}
+  size();addEventListener('resize',size);
+  for(let i=0;i<70;i++)f.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*2.4+.8,s:Math.random()*.8+.4,d:Math.random()*Math.PI*2});
+  (function tick(){
+    x.clearRect(0,0,w,h);x.fillStyle='rgba(255,255,255,.8)';
+    f.forEach(p=>{p.y+=p.s;p.d+=.01;p.x+=Math.sin(p.d)*.4;if(p.y>h+5){p.y=-5;p.x=Math.random()*w}
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fill()});
+    requestAnimationFrame(tick);
+  })();
+})();
+render();
+</script>
+</body>
+</html>
